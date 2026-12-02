@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Addon Academy has moved</title>
+<script>
+    (function () {
+        var site = "https://www.freecad.org";
+        var home = "/dev/academy/";
+        var map = {
+            "": "/dev/academy/",
+            "/links": "/dev/academy/",
+            "/guides": "/dev/academy/guides/",
+            "/guides/creating": "/dev/academy/guides/create/",
+            "/guides/code": "/dev/academy/guides/",
+            "/guides/code/commands": "/dev/academy/guides/commands/",
+            "/guides/code/document-objects": "/dev/academy/guides/objects/",
+            "/guides/code/icons": "/dev/academy/guides/icons/",
+            "/guides/code/logging": "/dev/academy/guides/log/",
+            "/guides/code/manipulators": "/dev/academy/guides/manipulators/",
+            "/guides/code/preferences": "/dev/academy/guides/preference/",
+            "/guides/code/qt": "/dev/academy/guides/qt/",
+            "/guides/code/translations": "/dev/academy/guides/translate/",
+            "/guides/code/workbench": "/dev/academy/guides/workbenches/",
+            "/guides/developing": "/dev/academy/guides/",
+            "/guides/developing/debugging": "/dev/academy/guides/debug/",
+            "/guides/developing/local-install": "/dev/academy/guides/install/",
+            "/guides/developing/security-scanning": "/dev/academy/guides/security/",
+            "/guides/developing/testing": "/dev/academy/guides/test/",
+            "/guides/maintaining": "/dev/academy/guides/",
+            "/guides/maintaining/compatibility": "/dev/academy/guides/compatibility/",
+            "/guides/maintaining/handoff": "/dev/academy/guides/handoff/",
+            "/guides/maintaining/migrations": "/dev/academy/guides/migrations/",
+            "/guides/maintaining/updating": "/dev/academy/guides/updates/",
+            "/guides/polish": "/dev/academy/guides/",
+            "/guides/polish/metadata": "/dev/academy/guides/metadata/",
+            "/guides/polish/overview-page": "/dev/academy/guides/overview/",
+            "/guides/publishing": "/dev/academy/guides/",
+            "/guides/publishing/indexed": "/dev/academy/guides/indexed/",
+            "/guides/publishing/portable": "/dev/academy/guides/portable/",
+            "/guides/publishing/reference": "/dev/academy/guides/reference/",
+            "/topics": "/dev/academy/topics/",
+            "/topics/addon-index": "/dev/academy/topics/addons-index/",
+            "/topics/addon-index/index": "/dev/academy/topics/addons-index/",
+            "/topics/addon-index/index/qualities": "/dev/academy/topics/addons-index/",
+            "/topics/addon-index/removed": "/dev/academy/topics/removed/",
+            "/topics/dependencies": "/dev/academy/topics/dependency/",
+            "/topics/dependencies/allow-list": "/dev/academy/topics/dependency/#the-python-allow-list",
+            "/topics/dependencies/vendoring": "/dev/academy/topics/dependency/#vendoring",
+            "/topics/glossary": "/dev/academy/topics/glossary/",
+            "/topics/licensing": "/dev/academy/topics/license/",
+            "/topics/structuring": "/dev/academy/topics/layout/",
+            "/topics/structuring/manifest": "/dev/academy/topics/manifest/",
+            "/topics/types": "/dev/academy/topics/types/",
+            "/topics/types/machines": "/dev/academy/topics/machines/",
+            "/topics/types/themes": "/dev/academy/topics/themes/",
+            "/demos": "/dev/academy/demos/",
+            "/demos/extend-toolbar": "/dev/academy/demos/toolbar-demo/",
+            "/demos/new-toolbar": "/dev/academy/demos/toolbar-demo/",
+            "/demos/macro": "/dev/academy/demos/macro-demo/",
+            "/demos/minimal-workbench": "/dev/academy/demos/workbench-demo/",
+            "/demos/parametric-feature": "/dev/academy/demos/feature-demo/",
+            "/demos/preferences-page": "/dev/academy/demos/preference-demo/"
+        };
+        // Path below /Addon-Academy, without "index.html", ".html" or a trailing slash.
+        var path = window.location.pathname
+            .replace(/^\/Addon-Academy/i, "")
+            .replace(/\/index\.html$/i, "")
+            .replace(/\.html$/i, "")
+            .replace(/\/+$/, "")
+            .toLowerCase();
+        var parts = path.split("/");
+        var target = home;
+        for (var n = parts.length; n > 0; n--) {
+            var prefix = parts.slice(0, n).join("/");
+            if (Object.prototype.hasOwnProperty.call(map, prefix)) {
+                target = map[prefix];
+                break;
+            }
+        }
+        if (target.indexOf("#") < 0) target += window.location.hash;
+        window.location.replace(site + target);
+    })();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=https://www.freecad.org/dev/academy/"></noscript>
+</head>
+<body>
+<p>The FreeCAD Addon Academy has moved to <a href="https://www.freecad.org/dev/academy/">https://www.freecad.org/dev/academy/</a>.</p>
+</body>
+</html>
